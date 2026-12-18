@@ -1,0 +1,102 @@
+[
+  {
+    "id": "classic",
+    "category": "hoodies",
+    "name": "Classic fleece hoodie",
+    "description": "Soft fleece with a relaxed fit.",
+    "price": 799,
+    "original": 999,
+    "badge": "New",
+    "colors": ["#2E4066", "#16233F"],
+    "categoryName": "Hoodies",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  },
+  {
+    "id": "zip",
+    "category": "hoodies",
+    "name": "Oversized zip hoodie",
+    "description": "Roomy fit with a full zip.",
+    "price": 999,
+    "original": 1299,
+    "badge": "Hot Selling",
+    "colors": ["#3F6B52", "#1D3A2B"],
+    "categoryName": "Hoodies",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  },
+  {
+    "id": "graphic",
+    "category": "hoodies",
+    "name": "Graphic print hoodie",
+    "description": "Easy fit with a graphic front.",
+    "price": 899,
+    "badge": "",
+    "colors": ["#5A5E66", "#25282D"],
+    "categoryName": "Hoodies",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  },
+  {
+    "id": "crew",
+    "category": "sweatshirts",
+    "name": "Crew neck sweatshirt",
+    "description": "Classic cut with ribbed cuffs.",
+    "price": 649,
+    "original": 849,
+    "badge": "New",
+    "colors": ["#9B3B4B", "#521523"],
+    "categoryName": "Sweatshirts",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  },
+  {
+    "id": "quarter",
+    "category": "sweatshirts",
+    "name": "Quarter-zip sweatshirt",
+    "description": "Stand collar with a short zip.",
+    "price": 849,
+    "badge": "",
+    "colors": ["#B98A5E", "#6E4A2A"],
+    "categoryName": "Sweatshirts",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  },
+  {
+    "id": "heavy",
+    "category": "sweatshirts",
+    "name": "Heavyweight sweatshirt",
+    "description": "Thick fleece for colder days.",
+    "price": 1099,
+    "original": 1399,
+    "badge": "Hot Selling",
+    "colors": ["#D6A441", "#8A5F16"],
+    "categoryName": "Sweatshirts",
+    "stock": {
+      "S": 5,
+      "M": 5,
+      "L": 5,
+      "XL": 5
+    }
+  }
+]

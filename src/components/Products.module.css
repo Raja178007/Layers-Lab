@@ -1,0 +1,38 @@
+.photo:global(.photo) {
+  background: linear-gradient(145deg, #f3f0e9, #d5d1c9);
+  color: #554f45;
+}
+.sketch {
+  width: 91%;
+  height: auto;
+  filter: drop-shadow(0 10px 6px #38271c33);
+  transition: transform 0.25s ease;
+}
+a:hover .sketch {
+  transform: scale(1.04);
+}
+.caption {
+  position: absolute;
+  bottom: 8px;
+  right: 12px;
+  font-size: 12px;
+}
+.detail:global(.card) {
+  max-width: 930px;
+  margin: 22px auto;
+  padding: clamp(14px, 3vw, 34px);
+  gap: 24px;
+}
+.detail :global(.price) {
+  margin-top: 12px;
+}
+.detail :global(.details) {
+  justify-content: center;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .detail:global(.card) {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+  }
+}

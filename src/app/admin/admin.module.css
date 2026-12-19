@@ -1,0 +1,144 @@
+.admin {
+  max-width: 960px;
+  margin: 14px auto;
+}
+.login {
+  max-width: 440px;
+  padding: clamp(22px, 4vw, 42px);
+  margin: 8vh auto;
+}
+.login h1 {
+  margin-bottom: 24px;
+}
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.panel {
+  padding: clamp(16px, 3vw, 32px);
+  margin-top: 16px;
+}
+.tabs,
+.actions,
+.sizes {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.tabs {
+  margin-top: 24px;
+  gap: 22px;
+  font-weight: 650;
+}
+.tabs a {
+  padding-bottom: 6px;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tabs a[aria-current] {
+  border-color: currentColor;
+  color: var(--text);
+}
+.stack,
+.details,
+.grid,
+.admin label {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.stack h2 {
+  margin: 0;
+}
+.details,
+.admin label {
+  gap: 6px;
+}
+.admin label {
+  font-weight: 600;
+}
+.grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin input,
+.admin textarea,
+.admin select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: inherit;
+  font:
+    500 16px Figtree,
+    system-ui,
+    sans-serif;
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 0;
+  width: 100%;
+}
+.admin input[readonly] {
+  opacity: 0.7;
+}
+.actions input {
+  flex: 1 1 200px;
+}
+.actions select,
+.actions button {
+  width: auto;
+  flex: none;
+}
+.panel > p + .actions {
+  margin-top: 16px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+}
+.item:first-of-type {
+  margin-top: 22px;
+}
+.item:last-child {
+  padding-bottom: 0;
+}
+.sizes {
+  gap: 6px;
+}
+.sizes span {
+  border-radius: 6px;
+  background: var(--sage);
+  padding: 3px 8px;
+  font-size: 14px;
+}
+.empty {
+  padding: 36px 0;
+  text-align: center;
+  color: var(--muted);
+}
+.admin [role="alert"] {
+  background: var(--blush);
+  padding: 10px;
+  border-radius: 8px;
+}
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .actions input {
+    flex-basis: 100%;
+  }
+  .admin button {
+    padding-inline: 10px;
+  }
+  .tabs {
+    gap: 14px;
+  }
+}

@@ -5,7 +5,12 @@ import { PGlite } from "@electric-sql/pglite";
 test("Catalog and order inquiry integrity", async (t) => {
   const db = new PGlite();
   t.after(() => db.close());
-  for (const path of ["migrations/001_store.sql", "seed.sql", "seed.sql"])
+  for (const path of [
+    "migrations/001_store.sql",
+    "migrations/002_admin.sql",
+    "seed.sql",
+    "seed.sql",
+  ])
     await db.exec(await readFile("supabase/" + path, "utf8"));
   assert.equal((await db.query("select * from layers.catalog")).rows.length, 6);
   const line = { id: "classic", size: "L", price: 799, qty: 2 };

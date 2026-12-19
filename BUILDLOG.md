@@ -37,3 +37,11 @@ Hosted database, real inventory and photos, verified policies and contact detail
 - Kept browsing, cart and checkout open to guests. Reserve authentication for future admin tools. Customer accounts are outside the launch plan.
 - Added a rolling 30-day expiry on cart edits, migration for older carts and a clearable list of four recently viewed styles. Both use browser-local storage.
 - Production build, guest browser test and demo smoke tests at 1440, 390 and 320 px passed. Live ordering still requires the database and verified phone configuration.
+
+## 06 · Owner dashboard and inquiry lookup
+
+- Built /admin with a single owner key, eight-hour server sessions, sign-out revocation and origin checks. Public browsing and checkout remain account-free.
+- Added product search, publication, price and stock editing, archiving and restoration. Archived products remain on historical inquiry lines.
+- Added a read-only inquiry list with reference search and pagination. An inquiry can exist before the customer sends the WhatsApp message. Confirmation, stock adjustment, payment and shipping remain manual.
+- Production build and database tests passed. Chromium tested the dashboard on local PostgreSQL with restricted permissions, guest checkout through an intercepted WhatsApp link, reference lookup at 360 px, archived product rejection, restoration, unauthorized requests and session revocation. No messages were sent.
+- See [admin preview](docs/admin.webp) and [setup](README.md#store-admin). Hosted deployment requires migration 002, database grants, an owner key and the public origin. The verified store WhatsApp number is still required for checkout.

@@ -1,6 +1,6 @@
 import { catalog } from "@/lib/db";
 import { Icon } from "@/components/Icon";
-import { Card } from "@/components/Products";
+import { Card, Recent } from "@/components/Products";
 import Link from "next/link";
 export default async function Home() {
   const products = await catalog();
@@ -89,6 +89,7 @@ export default async function Home() {
               ))}
             </div>
           </section>
+          <Recent />
         </>
       )}
     </>

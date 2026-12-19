@@ -214,3 +214,21 @@ export function Listing({
     </>
   );
 }
+
+export function Recent() {
+  const { recent, clearRecent } = useCart();
+  if (!recent.length) return null;
+  return (
+    <section aria-label="Recently viewed">
+      <div className="row">
+        <h2>Recently viewed</h2>
+        <button onClick={clearRecent}>Clear history</button>
+      </div>
+      <div className="products">
+        {recent.map((p) => (
+          <Card key={p.id} p={p} />
+        ))}
+      </div>
+    </section>
+  );
+}

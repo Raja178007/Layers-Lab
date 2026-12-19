@@ -31,3 +31,9 @@
 ## Remaining
 
 Hosted database, real inventory and photos, verified policies and contact details, rate limiting, duplicate inquiry handling and deployment remain open. A protected admin dashboard, automatic stock updates and online payment processing are future work.
+
+## 05 · Guest shopping
+
+- Kept browsing, cart and checkout open to guests. Reserve authentication for future admin tools. Customer accounts are outside the launch plan.
+- Added a rolling 30-day expiry on cart edits, migration for older carts and a clearable list of four recently viewed styles. Both use browser-local storage.
+- Production build, guest browser test and demo smoke tests at 1440, 390 and 320 px passed. Live ordering still requires the database and verified phone configuration.

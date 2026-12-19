@@ -5,7 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "./Icon";
 import { type Product, type Item, limit } from "@/lib/store";
 
+const lifetime = 30 * 86400000;
 type Basket = {
+  recent: Product[];
+  clearRecent: () => void;
   items: Item[];
   ready: boolean;
   live: boolean;
@@ -53,6 +56,47 @@ export function Store({
 }) {
   const path = usePathname();
   const router = useRouter();
+  const [recent, setRecent] = useState<Product[]>([]);
+  const [expires, setExpires] = useState(0);
+  function clearRecent() {
+    setRecent([]);
+    save("recent", []);
+  }
+  useEffect(() => {
+    const now = Date.now();
+    const old = read("recent");
+    const rows: { id: string; time: number }[] = Array.isArray(old)
+      ? old.filter(
+          (x) =>
+            x?.time > now - lifetime && products.some((p) => p.id === x.id),
+        )
+      : [];
+    const viewed = products.find((p) => path === "/product/" + p.id);
+    const list = viewed
+      ? [
+          { id: viewed.id, time: now },
+          ...rows.filter((x) => x.id !== viewed.id),
+        ].slice(0, 4)
+      : rows;
+    save("recent", list);
+    setRecent(list.map((x) => products.find((p) => p.id === x.id)!));
+  }, [path, products]);
+  useEffect(() => {
+    if (!expires) return;
+    function check() {
+      if (Date.now() >= expires) {
+        setItems([]);
+        setExpires(0);
+        if (read("cart")?.expires === expires) save("cart", null);
+      }
+    }
+    const timer = setInterval(check, 60000);
+    window.addEventListener("focus", check);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", check);
+    };
+  }, [expires]);
   const [dark, setDark] = useState(false);
   const [items, setItems] = useState<Item[]>([]);
   const [ready, setReady] = useState(false);
@@ -81,7 +125,14 @@ export function Store({
       (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     setDark(dark);
-    const saved = read("cart");
+    const raw = read("cart");
+    const legacy = Array.isArray(raw);
+    const until = legacy ? Date.now() + lifetime : raw?.expires;
+    const saved = legacy
+      ? raw
+      : Number.isFinite(until) && until > Date.now()
+        ? raw.items
+        : null;
     const clean: Item[] = [];
     if (Array.isArray(saved))
       for (const row of saved) {
@@ -102,6 +153,9 @@ export function Store({
       }
     if (Array.isArray(saved) && JSON.stringify(clean) !== JSON.stringify(saved))
       notify("Cart updated for current availability");
+    setExpires(clean.length ? until : 0);
+    if (raw)
+      save("cart", clean.length ? { items: clean, expires: until } : null);
     setItems(clean);
     setReady(true);
     return () => {
@@ -121,13 +175,17 @@ export function Store({
           .filter((i) => i.qty > 0)
       : [...items, { ...item, qty }];
     setItems(next);
-    save("cart", next);
+    const until = next.length ? Date.now() + lifetime : 0;
+    setExpires(until);
+    save("cart", until ? { items: next, expires: until } : null);
     if (delta > 0 && path !== "/cart")
       notify(p.name + " · " + item.size + " added");
   }
   const count = items.reduce((s, i) => s + i.qty, 0);
   return (
-    <BasketContext.Provider value={{ items, ready, products, live, change }}>
+    <BasketContext.Provider
+      value={{ items, ready, products, live, change, recent, clearRecent }}
+    >
       <header className="glass">
         <div className="wrap bar">
           <Link className="brand" href="/">

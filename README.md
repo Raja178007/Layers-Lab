@@ -48,3 +48,11 @@ In another terminal, install Chromium with `npx playwright install chromium` or 
 - Add rate limits for POST /api/orders, review duplicate inquiry handling and agree on retention, backup and reconciliation procedures.
 - Use a Next.js host with Node runtime support. Set production environment variables in its secret settings. Isolate preview and production databases. Test the WhatsApp handoff with the merchant before enabling sales.
 - Verify the production domain, TLS, logs and mobile checkout. Never serve the legacy index.html as the production entry point.
+
+## Guest shopping
+
+Browsing, cart and WhatsApp checkout require no Layers Lab account. Customer registration is outside the launch scope. Authentication is planned for store administrators only.
+
+The cart uses localStorage in the current browser and expires 30 days after its last edit. Existing carts without timestamps receive 30 days on first load. Opening a product detail page saves its ID and visit time locally. The homepage shows up to four recent styles from the last 30 days with a Clear history control. Clearing browser data removes both lists.
+
+Run `node tests/guest.mjs` against the running demo with the same browser settings as the smoke test.
